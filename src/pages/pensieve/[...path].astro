@@ -1,0 +1,47 @@
+---
+import { getCollection, render } from "astro:content";
+import Layout from "../../ui/Layout.astro";
+import { slug } from "../../tags";
+export async function getStaticPaths() {
+  const entries = (await getCollection("posts"))
+    .filter((p) => !p.data.draft)
+    .sort((a, b) => +b.data.date - +a.data.date);
+  const tags = [...new Set(entries.flatMap((p) => p.data.tags))];
+  return [
+    { params: { path: undefined }, props: { title: "Pensieve", entries } },
+    { params: { path: "tags" }, props: { title: "Tags", tags } },
+    ...entries.map((entry) => ({
+      params: { path: entry.data.slug.split("/").pop() },
+      props: { title: entry.data.title, entry, tags: entry.data.tags },
+    })),
+    ...tags.map((tag) => ({
+      params: { path: "tags/" + slug(tag) },
+      props: {
+        title: tag,
+        entries: entries.filter((p) => p.data.tags.includes(tag)),
+      },
+    })),
+  ];
+}
+const { entry, entries, title, tags } = Astro.props;
+const post = entry && (await render(entry));
+---
+
+<Layout title={title + " — Vivek Kumar"}>
+  <div class="page">
+    <p>
+      <a href="/pensieve/">Pensieve</a> / <a href="/pensieve/tags/">Tags</a>
+    </p>
+    <h1>{title}</h1>
+    {entries?.map((item) => (
+      <p>
+        <a href={item.data.slug}>{item.data.title}</a> ·{" "}
+        {item.data.date.toISOString().slice(0, 10)}
+      </p>
+    ))}
+    {tags?.map((tag) => (
+      <a href={"/pensieve/tags/" + slug(tag)}>#{tag} </a>
+    ))}
+    {post && <post.Content />}
+  </div>
+</Layout>
