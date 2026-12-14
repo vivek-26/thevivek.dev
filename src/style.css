@@ -449,6 +449,43 @@ h3 {
   vertical-align: middle;
 }
 
+#projects h3 {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.repo,
+.stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.stars {
+  visibility: hidden;
+  justify-content: flex-end;
+  gap: 5px;
+  width: calc(7ch + 21px);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: normal;
+  font-variant-numeric: tabular-nums;
+  color: var(--sub);
+}
+.stars[data-loaded] {
+  visibility: visible;
+}
+.star {
+  width: 16px;
+  height: 16px;
+  color: light-dark(#a36500, #ffcc62);
+}
+@media (max-width: 445px) {
+  .repo {
+    flex-direction: row-reverse;
+  }
+  .stars {
+    justify-content: flex-start;
+  }
+}
 article small,
 pre,
 code,
