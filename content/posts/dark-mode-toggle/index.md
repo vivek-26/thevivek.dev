@@ -72,7 +72,9 @@ Dark mode toggle without the flash of default theme. Important bits:
 
 ## JavaScript
 
-```js:title=app.js
+`app.js`
+
+```js
 const themeToggleBtn = document.querySelector('.js-theme-toggle');
 
 themeToggleBtn.addEventListener('click', () => onToggleClick());

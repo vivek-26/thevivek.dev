@@ -52,7 +52,9 @@ class FlavorForm extends React.Component { // highlight-line
 }
 ```
 
-```javascript:title=highlight.js
+`highlight.js`
+
+```javascript
 // Here is a comment
 function $initHighlight(block, cls) {
   try {
