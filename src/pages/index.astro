@@ -1,0 +1,165 @@
+---
+import { Image } from "astro:assets";
+import { getCollection, render } from "astro:content";
+import photo from "../me.jpg";
+import Layout from "../ui/Layout.astro";
+import Icon from "../ui/Icon.astro";
+import Projects from "../ui/Projects.astro";
+const jobs = (await getCollection("jobs")).sort(
+  (a, b) => +b.data.date - +a.data.date,
+);
+const techStack = [
+  {
+    name: "Languages & runtimes",
+    tools: "Go, Rust, Python, Node.js, TypeScript",
+    icon: "code",
+  },
+  {
+    name: "Cloud & infrastructure",
+    tools: "AWS, Kubernetes, Terraform, Docker",
+    icon: "cloud",
+  },
+  {
+    name: "Data & messaging",
+    tools: "DynamoDB, MongoDB, PostgreSQL, MySQL, Kafka, Elasticsearch, Redis",
+    icon: "data",
+  },
+  {
+    name: "Delivery & monitoring",
+    tools: "Datadog, Prometheus, Jenkins, Buildkite, Git, GitHub, Bitbucket",
+    icon: "pulse",
+  },
+] as const;
+const email = "vivek.26@outlook.com";
+const socials = [
+  ["github", "GitHub", "https://github.com/vivek-26"],
+  ["linkedin", "LinkedIn", "https://www.linkedin.com/in/its-vivek-kumar"],
+  ["x", "X (Twitter)", "https://twitter.com/vkmr26"],
+  ["instagram", "Instagram", "https://www.instagram.com/_vivek26"],
+] as const;
+---
+
+<Layout>
+  <section class="hero">
+    <div class="scene" aria-hidden="true"></div>
+    <div class="intro">
+      <div class="hello">Hi, I’m</div>
+      <h1>
+        Vivek Kumar<span aria-hidden="true">.</span>
+      </h1>
+      <div class="role">
+        Staff Software Engineer at <a href="https://www.twilio.com/">Twilio</a>
+      </div>
+      <p>
+        I love solving challenging problems. I build scalable, robust and
+        resilient backend systems for <a href="https://segment.com/">Segment</a>, Twilio’s customer data platform.
+      </p>
+      <div class="actions">
+        <a class="cta" href={"mailto:" + email}>
+          Get in touch <Icon name="arrow" />
+        </a>
+        {socials.map(([name, label, url]) => (
+          <a href={url} aria-label={label}>
+            <Icon name={name} />
+          </a>
+        ))}
+      </div>
+    </div>
+    <a class="scroll" aria-label="Scroll to about me" href="#about">
+      <Icon name="down" />
+    </a>
+  </section>
+  <section id="about">
+    <div class="bio">
+      <h2>About me</h2>
+      <p>
+        I’ve spent 7+ years building web application backends and APIs, working
+        in DevOps and automating infrastructure. I love designing scalable
+        software for the cloud and I’m always looking for exciting problems to
+        solve.
+      </p>
+    </div>
+    <div class="portrait">
+      <Image src={photo} width={480} alt="Vivek Kumar at the beach" />
+    </div>
+    <div class="skills">
+      <h3>Tech Stack</h3>
+      <dl>
+        {techStack.map(({ name, tools, icon }) => (
+          <div>
+            <dt>
+              <Icon name={icon} />
+              {name}
+            </dt>
+            <dd>{tools}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+  <section id="jobs">
+    <h2>Experience</h2>
+    <div class="timeline">
+      {jobs.map(async (job) => {
+        const { Content } = await render(job);
+        const { company, location, url, title, range } = job.data;
+        return (
+          <details>
+            <summary>
+              <div class="logo" aria-hidden="true">
+                {company === "Twilio" ? (
+                  <svg viewBox="0 0 32 32" fill="white">
+                    <circle
+                      cx="16"
+                      cy="16"
+                      r="14"
+                      fill="none"
+                      stroke="white"
+                      stroke-width="4"
+                    />
+                    {[11.8, 20.2].map((cx) =>
+                      [11.8, 20.2].map((cy) => (
+                        <circle cx={cx} cy={cy} r="3.45" />
+                      )),
+                    )}
+                  </svg>
+                ) : company === "Acquia" ? (
+                  <svg viewBox="0 0 32 32">
+                    <path
+                      fill="white"
+                      d="M16 0C14 7 3 13 3 20a13 12 0 1 0 26 0C29 13 18 6 16 0M8 24Q4 17 16 8q-9 12 2 16Z"
+                    />
+                  </svg>
+                ) : (
+                  <b>P</b>
+                )}
+              </div>
+              <div>
+                <strong>{company}</strong>
+                {title}
+              </div>
+              <small>{range.replace(" - ", " – ")}</small>
+              <Icon name="down" />
+            </summary>
+            <div class="description">
+              <a href={url}>{company} ↗</a> · {location}
+              <Content />
+            </div>
+          </details>
+        );
+      })}
+    </div>
+  </section>
+  <Projects />
+  <section id="contact">
+    <h2>Get in touch</h2>
+    <p>
+      My inbox is always open. Whether you have a question or just want to say
+      hi, I’ll try my best to get back to you!
+    </p>
+    <a class="cta" href={"mailto:" + email}>
+      {email}
+      <Icon name="arrow" />
+    </a>
+  </section>
+</Layout>

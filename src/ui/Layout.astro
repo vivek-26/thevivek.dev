@@ -1,0 +1,97 @@
+---
+import Icon from "./Icon.astro";
+import "../style.css";
+const { title = "Vivek Kumar — Staff Software Engineer" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title}</title>
+    <meta
+      name="description"
+      content="Vivek Kumar, Staff Software Engineer at Twilio. I build scalable, robust and resilient backend systems for Segment."
+    />
+    <link rel="icon" href="/vk.svg" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <script is:inline>
+      try {
+        if (localStorage.theme === "light")
+          document.documentElement.dataset.theme = "light";
+      } catch {}
+    </script>
+  </head>
+  <body id="top" class:list={{ home: Astro.url.pathname === "/" }}>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="/" aria-label="Vivek Kumar home">
+          <img src="/vk.svg" width="50" height="30" alt="" />
+        </a>
+        <button
+          id="toggle"
+          aria-label="Navigation"
+          aria-expanded="false"
+          aria-controls="nav"
+        >
+          <Icon name="menu" />
+        </button>
+        <nav id="nav">
+          {["About", "Experience", "Projects", "Contact"].map((item, i) => (
+            <a href={"/#" + ["about", "jobs", "projects", "contact"][i]}>
+              {item}
+            </a>
+          ))}
+        </nav>
+        <button id="theme" aria-label="Light mode" aria-pressed="false">
+          <Icon name="sun" />
+          <Icon name="moon" />
+        </button>
+      </div>
+    </header>
+    <main>
+      <div class="wrap">
+        <slot />
+      </div>
+    </main>
+    <footer class="wrap">
+      © {new Date().getFullYear()} Vivek Kumar <a href="#top">Back to top ↑</a>
+    </footer>
+    <script>
+      const theme = document.querySelector("#theme")!;
+      const root = document.documentElement;
+      const sync = () =>
+        theme.setAttribute(
+          "aria-pressed",
+          String(root.dataset.theme === "light"),
+        );
+      sync();
+      theme.addEventListener("click", () => {
+        root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
+        sync();
+        try {
+          localStorage.theme = root.dataset.theme;
+        } catch {}
+      });
+      const toggle = document.querySelector<HTMLButtonElement>("#toggle")!;
+      const nav = document.querySelector("nav")!;
+      function menu(open: boolean) {
+        toggle.setAttribute("aria-expanded", String(open));
+        nav.classList.toggle("open", open);
+      }
+      document.addEventListener("click", (event) =>
+        menu(
+          toggle.contains(event.target as Node) &&
+            !nav.classList.contains("open"),
+        ),
+      );
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && nav.classList.contains("open")) {
+          menu(false);
+          toggle.focus();
+        }
+      });
+    </script>
+  </body>
+</html>

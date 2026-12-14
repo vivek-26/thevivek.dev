@@ -1,0 +1,37 @@
+---
+import { getCollection, render } from "astro:content";
+import Icon from "./Icon.astro";
+const projects = (await getCollection("projects")).sort(
+  (a, b) => b.data.date - a.data.date,
+);
+---
+
+{[true, false].map((group) => (
+  <section id={group ? "projects" : "courses"}>
+    <h2>{group ? "Open source projects" : "Certifications"}</h2>
+    <div class="grid">
+      {projects
+        .filter((p) => p.data.isProject === group)
+        .map(async (entry) => {
+          const { Content } = await render(entry);
+          const { title, external, github, tech } = entry.data;
+          return (
+            <article>
+              <h3>
+                <a href={external}>
+                  {title} <Icon name="arrow" />
+                </a>
+                {github && (
+                  <a class="repo" aria-label={title + " on GitHub"} href={github}>
+                    <Icon name="github" />
+                  </a>
+                )}
+              </h3>
+              <Content />
+              <small>{tech.join("  ·  ")}</small>
+            </article>
+          );
+        })}
+    </div>
+  </section>
+))}

@@ -1,6 +1,6 @@
 ---
 date: '1'
-title: 'Machine Learning (Standford | Online)'
+title: 'Machine Learning (Stanford Online)'
 github: ''
 external: 'https://www.coursera.org/account/accomplishments/records/9EK4NQY8M5U7'
 tech:

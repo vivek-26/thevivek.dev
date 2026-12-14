@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://thevivek.dev/sitemap-index.xml
